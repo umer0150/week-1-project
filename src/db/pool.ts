@@ -16,15 +16,14 @@ const pool = new Pool({
   port: Number(process.env.DB_PORT),
 });
 
-// ─── Connect ──────────────────────────────────────────────────
 const connectDB = async (): Promise<void> => {
   let client: PoolClient | null = null;
   try {
     client = await pool.connect();
     await client.query("SELECT NOW()");
-    console.log("✅ PostgreSQL Connected");
+    console.log("PostgreSQL Connected");
   } catch (error) {
-    console.error("❌ PostgreSQL Connection Error");
+    console.error("PostgreSQL Connection Error");
     console.error((error as Error).message);
     process.exit(1);
   } finally {
