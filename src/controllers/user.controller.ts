@@ -16,7 +16,7 @@ const registerUser = async (req: Request, res: Response):Promise<void> => {
     }
 
     const existingUser = await pool.query(
-      `SELECT * FROM userss WHERE email = $1`,
+      `SELECT * FROM users WHERE email = $1`,
       [email]
     );
 
@@ -29,13 +29,11 @@ const registerUser = async (req: Request, res: Response):Promise<void> => {
     }
 
     const result = await pool.query(
-      `INSERT INTO userss (username, email, password)
+      `INSERT INTO users (username, email, password)
        VALUES ($1, $2, $3)
        RETURNING id, username, email, created_at`,
       [username, email, password]
     );
-
-    console.log(result.rows[0]);
 
     res.status(201).json({
       success: true,
@@ -55,7 +53,7 @@ const registerUser = async (req: Request, res: Response):Promise<void> => {
 
 const getAllUsers = async (req: Request, res: Response): Promise<void> => {
   try {
-    const result = await pool.query(`SELECT * FROM userss`);
+    const result = await pool.query(`SELECT * FROM users`);
     res.status(200).json(result.rows);
   } catch (error) {
     res.status(500).json({ error: (error as Error).message });
@@ -68,7 +66,7 @@ const getSingleUser =async (req:Request , res:Response)=>{
   try {
     const {id} = req.params;
 
-    const existingUser = await pool.query(`SELECT id from userss where id = $1`,[id])
+    const existingUser = await pool.query(`SELECT id from users where id = $1`,[id])
 
     if(existingUser.rows.length ===0){
       res.status(404).json({
@@ -77,7 +75,7 @@ const getSingleUser =async (req:Request , res:Response)=>{
       })
     }
 
-    const result = await pool.query(`SELECT * FROM userss WHERE id = $1`,[id])
+    const result = await pool.query(`SELECT * FROM users WHERE id = $1`,[id])
 
     res.status(200).json(result.rows)
 
@@ -93,7 +91,7 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
     const { username, email, password } = req.body;
 
-    const userExists = await pool.query(`SELECT id FROM userss WHERE id = $1`, [id]);
+    const userExists = await pool.query(`SELECT id FROM users WHERE id = $1`, [id]);
 
     if (userExists.rows.length === 0) {
       res.status(404).json({
@@ -104,7 +102,7 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
     }
 
     const result = await pool.query(
-      `UPDATE userss
+      `UPDATE users
        SET
          username = COALESCE($1, username),
          email    = COALESCE($2, email),
@@ -136,7 +134,7 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
 
-    const userExists = await pool.query(`SELECT id FROM userss WHERE id = $1`, [id]);
+    const userExists = await pool.query(`SELECT id FROM users WHERE id = $1`, [id]);
 
     if (userExists.rows.length === 0) {
       res.status(404).json({
