@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
 import { pool } from "../db/pool";
 
+// Create User
+
 const registerUser = async (req: Request, res: Response):Promise<void> => {
   try {
     const { username, email, password } = req.body;
@@ -49,6 +51,8 @@ const registerUser = async (req: Request, res: Response):Promise<void> => {
   }
 };
 
+// Get All Users
+
 const getAllUsers = async (req: Request, res: Response): Promise<void> => {
   try {
     const result = await pool.query(`SELECT * FROM userss`);
@@ -57,6 +61,8 @@ const getAllUsers = async (req: Request, res: Response): Promise<void> => {
     res.status(500).json({ error: (error as Error).message });
   }
 };
+
+// Get Single User
 
 const getSingleUser =async (req:Request , res:Response)=>{
   try {
@@ -79,6 +85,8 @@ const getSingleUser =async (req:Request , res:Response)=>{
     
   }
 }
+
+// Update User
 
 const updateUser = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -121,6 +129,8 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
     });
   }
 };
+
+// Delete User
 
 const deleteUser = async (req: Request, res: Response): Promise<void> => {
   try {
