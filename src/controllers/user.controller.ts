@@ -145,7 +145,7 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
     }
 
     const result = await pool.query(
-      `DELETE FROM userss WHERE id = $1 RETURNING id, username, email`,
+      `DELETE FROM users WHERE id = $1 RETURNING id, username, email`,
       [id]
     );
 
