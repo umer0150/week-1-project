@@ -3,11 +3,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-type PoolClient = {
-  query: (text: string) => Promise<any>;
-  release: () => void;
-};
-
 const pool = new Pool({
   user: process.env.DB_USER,
   host: process.env.DB_HOST,
@@ -17,17 +12,15 @@ const pool = new Pool({
 });
 
 const connectDB = async (): Promise<void> => {
-  let client: PoolClient | null = null;
   try {
-    client = await pool.connect();
-    await client.query("SELECT NOW()");
+    await pool.query("SELECT NOW()");
+
     console.log("PostgreSQL Connected");
   } catch (error) {
-    console.error("PostgreSQL Connection Error");
-    console.error((error as Error).message);
+    console.error("Database Connection Error");
+    console.error(error);
+
     process.exit(1);
-  } finally {
-    if (client) client.release();
   }
 };
 
